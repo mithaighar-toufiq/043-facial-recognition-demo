@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#043 Facial Recognition Demo — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" aria-label="Face scan logo"><path d="M10 22V12a2 2 0 0 1 2-2h10M42 10h10a2 2 0 0 1 2 2v10M54 42v10a2 2 0 0 1-2 2H42M22 54H12a2 2 0 0 1-2-2V42" fill="none" stroke="#c0392b" stroke-width="4"/><circle cx="24" cy="27" r="3.5" fill="#22252a"/><circle cx="40" cy="27" r="3.5" fill="#22252a"/><path d="M22 42c6 5 14 5 20 0" fill="none" stroke="#22252a" stroke-width="3.5"/></svg>
+<div><h1>#043 Facial Recognition Demo <span class="badge">Intermediate</span> <span class="demo">DEMO / HEURISTIC</span></h1>
+<p class="sub">This is <strong>not real facial recognition</strong>. It runs simple local pixel heuristics — skin-tone-like colour regions, brightness and contrast — on an image you draw or upload, then compares those crude numbers. No machine-learning model, no identity detection, nothing leaves your device.</p></div>
+</header>
+<main>
+<section class="card"><h2>1 · Provide an image</h2>
+<p class="hint">Draw on the canvas, upload a photo (processed locally, never uploaded anywhere), or load a synthetic sample face drawn with shapes.</p>
+<canvas id="stage" width="320" height="320"></canvas>
+<div class="row">
+<label for="brush">Brush</label><input type="color" id="brush" value="#e0ac69">
+<button id="sampleA">Sample face A</button>
+<button id="sampleB">Sample face B</button>
+<button id="clearCanvas">Clear</button>
+</div>
+<div class="row"><label for="upload">Upload image:</label><input type="file" id="upload" accept="image/*"></div>
+<p class="err" id="imgErr"></p>
+<div class="row"><button class="primary" id="analyzeBtn">Analyse pixels (heuristic)</button></div>
+</section>
+<section>
+<div class="card"><h2>2 · Heuristic feature readout</h2>
+<div id="readout"><div class="empty">No analysis yet. Provide an image and press Analyse.</div></div>
+</div>
+<div class="card" style="margin-top:18px"><h2>3 · Enrol &amp; compare (heuristic)</h2>
+<p class="hint">Enrolling stores only the 6-number feature vector below in <code>localStorage</code> — never the image. Comparing computes cosine similarity between vectors. Similar scores only mean similar colour/brightness statistics, <strong>not</strong> the same person.</p>
+<div class="row"><input type="text" id="profileName" placeholder="Profile name, e.g. Sample A">
+<button id="enrolBtn">Enrol current features</button></div>
+<p class="err" id="enrolErr"></p><p class="ok" id="enrolOk"></p>
+<div id="profiles"></div>
+<div id="compareOut"></div>
+</div>
+<div class="warn" style="margin-top:18px"><strong>Why this is not recognition:</strong> real systems map faces to embeddings with trained neural networks and match those. Skin-tone pixel counting cannot tell people apart, is fooled by lighting and backgrounds, and must never be used for identity, access or surveillance decisions.</div>
+</section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
